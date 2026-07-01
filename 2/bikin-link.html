@@ -1,0 +1,155 @@
+<!DOCTYPEdoctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generator Link Undangan - Ilham & Tarisa</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <style>
+    body {
+      background-color: #fcf8f2;
+      font-family: 'Work Sans', sans-serif;
+      color: #444;
+    }
+    .card-generator {
+      border: none;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      background: #ffffff;
+    }
+    .btn-primary {
+      background-color: #f14e95 !important;
+      border: none !important;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      background-color: #d63376 !important;
+      transform: translateY(-2px);
+    }
+    .btn-success {
+      background-color: #25d366 !important;
+      border: none !important;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+    .judul-premium {
+      font-family: 'Cormorant Garamond', serif;
+      color: #f14e95;
+      font-weight: bold;
+    }
+    textarea {
+      resize: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-7">
+        <div class="text-center mb-4">
+          <h2 class="judul-premium display-5">Link Generator Undangan</h2>
+          <p class="text-muted">Khusus digunakan oleh Mempelai (Ilham & Tarisa) untuk menyebarkan undangan secara otomatis via WhatsApp.</p>
+        </div>
+
+        <div class="card card-generator p-4 mb-4">
+          <div class="mb-3">
+            <label for="namaTamu" class="form-label fw-bold"><i class="bi bi-person-fill me-2"></i>Nama Tamu Undangan</label>
+            <input type="text" class="form-control form-control-lg" id="namaTamu" placeholder="Contoh: Bapak Ilham & Ibu tarisa" autofocus>
+          </div>
+
+          <div class="mb-3">
+            <label for="nomorWa" class="form-label fw-bold"><i class="bi bi-whatsapp me-2"></i>Nomor WhatsApp Tamu (Opsional)</label>
+            <input type="text" class="form-control" id="nomorWa" placeholder="Contoh: 08123456789 (Kosongkan jika mau copas manual)">
+            <small class="text-muted">*Gunakan format angka biasa (boleh diawali 08 atau 62).</small>
+          </div>
+
+          <div class="d-grid gap-2">
+            <button class="btn btn-primary btn-lg" onclick="buatLinkUndangan()"><i class="bi bi-gear-fill me-2"></i>Generate Link & Teks</button>
+          </div>
+        </div>
+
+        <div id="boxHasil" class="card card-generator p-4 d-none">
+          <h5 class="fw-bold text-dark mb-3"><i class="bi bi-file-earmark-text-fill me-2"></i>Hasil Preview Teks WA</h5>
+          
+          <div class="mb-3">
+            <textarea class="form-control bg-light" id="hasilTeks" rows="8" readonly></textarea>
+          </div>
+
+          <div class="row g-2">
+            <div class="col-sm-6">
+              <button class="btn btn-secondary w-100" onclick="salinTeksSaja()"><i class="bi bi-clipboard-check me-2"></i>Salin Teks Ke Clipboard</button>
+            </div>
+            <div class="col-sm-6">
+              <a id="btnKirimWa" href="#" target="_blank" class="btn btn-success w-100 d-none"><i class="bi bi-whatsapp me-2"></i>Kirim Langsung ke WA</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function buatLinkUndangan() {
+      const namaInput = document.getElementById('namaTamu').value.trim();
+      let waInput = document.getElementById('nomorWa').value.trim();
+      
+      if (!namaInput) {
+        alert("Masukkan nama tamu terlebih dahulu, bro!");
+        return;
+      }
+
+      // 1. Ambil Base URL website undangan lo secara otomatis
+      // Jika dibuka di localhost hasilnya: http://127.0.0.1:5500/index.html
+      // Jika di online hosting hasilnya: https://weddinghmtr.host.adellya.my.id/
+      let baseUrl = window.location.href.replace('bikin-link.html', 'index.html');
+      
+      // 2. Encode nama tamu agar aman masuk URL (spasi jadi +, dll)
+      const namaEncoded = encodeURIComponent(namaInput).replace(/%20/g, '+');
+      const linkUndanganPersonal = `${baseUrl}?to=${namaEncoded}`;
+      
+        // 3. Draft susunan teks WhatsApp Premium, Formal & Profesional
+ const drafTeks = `Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nSalam sejahtera bagi kita semua.\n\nKepada Sahabat/Kerabat yang kami sayangi:\n*${namaInput}*\n\nCinta bukan hanya tentang menyatukan dua insan, melainkan tentang perjalanan panjang membangun ibadah bersama di bawah ridho-Nya. Waktu berjalan membawa kami pada sebuah titik pelabuhan komitmen untuk mengikat janji suci dalam mahligai pernikahan.\n\nDalam momen yang penuh dengan rasa syukur dan kebahagiaan ini, kami ingin membagikan kabar bahagia ini bersamamu. Kami mengundangmu untuk menjadi bagian dari saksi perjalanan cinta kami yang akan kami abadikan melalui lembaran undangan digital berikut:\n\n✨ *Buka Undangan Kami di Sini:* \n👉 ${linkUndanganPersonal}\n\nKami sangat berharap kamu bisa hadir untuk merayakan kebahagiaan, berbagi tawa, dan memberikan energi positif serta doa restu yang tulus agar langkah baru yang kami tempuh ini senantiasa dipenuhi keberkahan.\n\nApabila jarak atau waktu belum mengizinkan kita untuk bertatap muka langsung, untaian doa yang dikirimkan melalui halaman RSVP di dalam website sudah menjadi hadiah yang sangat luar biasa bagi kami.\n\nTerima kasih banyak atas persahabatan, dukungan, dan ketulusan yang selalu menemani perjalanan kami hingga hari bahagia ini tiba.\n\nWassalamu'alaikum Warahmatullahi Wabarakatuh.\n\nDengan penuh rasa cinta,\n— *Ilham & Tarisa*`;
+      
+      // Tampilkan Box Hasil
+      document.getElementById('hasilTeks').value = drafTeks;
+      document.getElementById('boxHasil').classList.remove('d-none');
+
+      // 4. Logika tombol kirim otomatis ke WhatsApp jika nomor diisi
+      const btnWa = document.getElementById('btnKirimWa');
+      if (waInput) {
+        // Standarisasi nomor ke format internasional (ganti 08 jadi 62)
+        if (waInput.startsWith('0')) {
+          waInput = '62' + waInput.slice(1);
+        }
+        waInput = waInput.replace(/\D/g, ''); // Hapus karakter selain angka
+
+        const teksEncodedWa = encodeURIComponent(drafTeks);
+        btnWa.href = `https://api.whatsapp.com/send?phone=${waInput}&text=${teksEncodedWa}`;
+        btnWa.classList.remove('d-none');
+      } else {
+        btnWa.classList.add('d-none');
+      }
+
+      // Otomatis langsung salin ke clipboard biar makin cepet kinerjanya
+      navigator.clipboard.writeText(drafTeks);
+    }
+
+    function salinTeksSaja() {
+      const teksBox = document.getElementById('hasilTeks');
+      teksBox.select();
+      document.execCommand('copy');
+      alert("Teks undangan berhasil disalin! Silahkan langsung paste (Ctrl+V) ke chat WA teman lo, bro. 👍");
+    }
+  </script>
+</body>
+
+</html>

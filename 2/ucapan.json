@@ -1,0 +1,56 @@
+[
+    {
+        "nama": "Ilham ganteng ",
+        "jumlah": "1",
+        "status": "Hadir",
+        "ucapan": "semoga menjadi keluarga yang bahagia sampai maut memisahkan ",
+        "waktu": "24-05-2026 03:25:41",
+        "ip": "103.1.50.220, 10.82.7.146, 10.52.2.125, 127.0.0.1",
+        "device": "Mozilla\/5.0 (Linux; Android 10; K) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/148.0.0.0 Mobile Safari\/537.36"
+    },
+    {
+        "nama": "tarisa",
+        "jumlah": "1",
+        "status": "Hadir",
+        "ucapan": "selamat menempuh hidup baru  ya\r\nilham dan tarisa\ud83e\udef6",
+        "waktu": "24-05-2026 03:25:57",
+        "ip": "103.156.128.114, 10.82.7.146, 10.52.114.178, 127.0.0.1",
+        "device": "Mozilla\/5.0 (iPhone; CPU iPhone OS 17_6_1 like Mac OS X) AppleWebKit\/605.1.15 (KHTML, like Gecko) Version\/17.6 Mobile\/15E148 Safari\/604.1"
+    },
+    {
+        "nama": "hamtar",
+        "jumlah": "2",
+        "status": "Hadir",
+        "ucapan": "sakinah mawadah warahmah ya Ilham dan tarisaa",
+        "waktu": "24-05-2026 03:27:38",
+        "ip": "103.156.128.114, 10.82.1.235, 10.52.33.152, 127.0.0.1",
+        "device": "Mozilla\/5.0 (Linux; Android 10; K) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/148.0.0.0 Mobile Safari\/537.36"
+    },
+    {
+        "nama": "HamTar",
+        "jumlah": "2",
+        "status": "Hadir",
+        "ucapan": "semoga lancar sampai hari H, dan sampai maut memisahkan kalian berdua aamiin.",
+        "waktu": "24-05-2026 03:29:07",
+        "ip": "103.1.50.220, 10.82.7.146, 10.52.55.111, 127.0.0.1",
+        "device": "Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/148.0.0.0 Safari\/537.36"
+    },
+    {
+        "nama": "tarisa cantik",
+        "jumlah": "1",
+        "status": "Hadir",
+        "ucapan": "selamat menempuh hidup baru ilham dan tarisa\ud83e\udef6",
+        "waktu": "24-05-2026 10:50:49",
+        "ip": "103.156.128.114, 10.82.2.222, 10.52.2.122, 127.0.0.1",
+        "device": "Mozilla\/5.0 (iPhone; CPU iPhone OS 17_6_1 like Mac OS X) AppleWebKit\/605.1.15 (KHTML, like Gecko) Version\/17.6 Mobile\/15E148 Safari\/604.1"
+    },
+    {
+        "nama": "test",
+        "jumlah": "1",
+        "status": "Hadir",
+        "ucapan": "allo",
+        "waktu": "10-06-2026 16:26:16",
+        "ip": "103.1.50.220",
+        "device": "Mozilla\/5.0 (Linux; Android 10; K) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/149.0.0.0 Mobile Safari\/537.36"
+    }
+]

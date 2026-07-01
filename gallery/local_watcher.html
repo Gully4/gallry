@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High-Speed Local Watcher Engine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #060409; color: #fff;
+            display: flex; align-items: center; justify-content: center; min-height: 100vh;
+        }
+        .box {
+            border: 3px dashed #d4af37; padding: 50px; border-radius: 20px;
+            background: #110924; text-align: center; max-width: 500px; width: 100%;
+        }
+        .status { margin-top: 20px; font-size: 12px; color: #a197b9; text-align: left; max-height: 150px; overflow-y: auto; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2 style="color: #d4af37; font-size: 18px;">⚡ HOT FOLDER MONITOR ACTIVE</h2>
+    <p style="font-size: 11px; margin-top: 5px; color: #8e82b5;">Pindahkan hasil foto kamera ke area bawah ini untuk auto-sinkron</p>
+    
+    <!-- Input untuk memilih folder lokal yang dipantau -->
+    <input type="file" id="folderPicker" webkitdirectory directory multiple style="margin-top: 25px; font-size: 12px;">
+
+    <div class="status" id="logBox">🤖 Sistem siap memantau aliran foto...<br></div>
+</div>
+
+<script>
+const folderPicker = document.getElementById('folderPicker');
+const logBox = document.getElementById('logBox');
+
+// Simpan daftar file lama untuk melacak kedatangan file baru
+let uploadedFiles = new Set();
+
+folderPicker.addEventListener('change', async (e) => {
+    const files = e.target.files;
+    
+    for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        
+        // Jika file belum pernah di-upload sebelumnya, langsung tembak otomatis!
+        if (!uploadedFiles.has(file.name) && file.type.startsWith('image/')) {
+            uploadedFiles.add(file.name);
+            await uploadKeServer(file);
+        }
+    }
+});
+
+async function uploadKeServer(file) {
+    const formData = new FormData();
+    formData.append('photo', file);
+
+    logBox.innerHTML += `🚀 Mengirim otomatis: [${file.name}]...<br>`;
+    logBox.scrollTop = logBox.scrollHeight;
+
+    try {
+        // GANTI URL DI BAWAH INI SESUAI DENGAN DOMAIN WEBSITE KAMU
+        let response = await fetch('https://weddinghamtar.com/api_auto_receiver.php', {
+            method: 'POST',
+            headers: {
+                'Authorization': 'Bearer pasukan_dewa_speed_ultra'
+            },
+            body: formData
+        });
+        
+        let resData = await response.json();
+        if (resData.status === 'success') {
+            logBox.innerHTML += `<span style="color:#00ff78;">⚡ TERKIRIM INSTAN! -> ${resData.file}</span><br>`;
+        } else {
+            logBox.innerHTML += `<span style="color:#ff0055;">❌ Gagal: ${resData.message}</span><br>`;
+        }
+    } catch (err) {
+        logBox.innerHTML += `<span style="color:#ff0055;">❌ Gangguan Jaringan Lokal</span><br>`;
+    }
+    logBox.scrollTop = logBox.scrollHeight;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "The Grand Royal Wedding — Ilham & Tarisa",
+  "short_name": "Wedding IT",
+  "description": "Photobooth & Live Photographer Stream Engine",
+  "start_url": "upload_photographer.php?token=pasukan_dewa",
+  "display": "standalone",
+  "background_color": "#060409",
+  "theme_color": "#110924",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://img.icons8.com/fluent/512/camera.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

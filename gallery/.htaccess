@@ -1,0 +1,14 @@
+# Project: The Grand Royal Wedding — Ilham & Tarisa
+# File: .htaccess
+# Description: Mengonfigurasi batas ukuran upload server agar mendukung file besar dari kamera
+
+# Meningkatkan batas waktu tunggu server agar tidak memicu "Gangguan Jaringan"
+php_value upload_max_filesize 128M
+php_value post_max_size 128M
+php_value memory_limit 256M
+php_value max_execution_time 600
+php_value max_input_time 600
+
+
+# Mencegah orang luar melihat isi struktur folder uploads secara telanjang
+Options -Indexes

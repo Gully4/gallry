@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>God-Tier Photobooth — Ilham & Tarisa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Montserrat:wght@700;900&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --polaroid-ivory: #fefdfa;
+            --god-gold: #f3e7c4;
+            --luxury-dark: #060409;
+            --neon-pink: #ff007f;
+            --neon-cyan: #00f0ff;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--luxury-dark);
+            background-image: 
+                radial-gradient(circle at 50% 20%, #1a0f30 0%, #030205 100%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%23d4af37' fill-opacity='0.04'%3E%3Cpath d='M40 0l40 40-40 40L0 40z'/%3E%3C/g%3E%3C/svg%3E");
+            color: #f5f5f5; overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column;
+        }
+
+        header {
+            text-align: center; padding: 18px 10px; background: rgba(3, 2, 5, 0.95);
+            border-bottom: 2px solid #3a2a0d; box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+        }
+
+        .wedding-title {
+            font-family: 'Cinzel Decorative', serif;
+            background: linear-gradient(135deg, #fff 10%, #d4af37 50%, #f3e7c4 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            font-size: 19px; font-weight: 900; letter-spacing: 2px;
+        }
+
+        .wedding-tagline {
+            font-size: 10px; color: #a197b9; margin-top: 5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+        }
+
+        .mobile-camera-container {
+            flex: 1; display: flex; flex-direction: column; padding: 14px; gap: 14px; max-width: 460px; margin: 0 auto; width: 100%;
+        }
+
+        /* PREMIUM CHROME CASING SHIELD */
+        .polaroid-hardware-body {
+            background: linear-gradient(145deg, #1f1435, #0a0514);
+            border: 2px solid rgba(212,175,55,0.25); border-radius: 28px; padding: 14px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.85), inset 0 2px 4px rgba(255,255,255,0.05); position: relative;
+        }
+
+        .hardware-top-lens-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 0 4px; }
+        .viewfinder-mini { width: 40px; height: 24px; background: #000; border: 2px solid #322154; border-radius: 6px; }
+        .flash-bulb-mini {
+            width: 58px; height: 32px; background: radial-gradient(circle, #fff 30%, #46316c 80%);
+            border: 2px solid #000; border-radius: 8px; position: relative; box-shadow: 0 0 15px rgba(212,175,55,0.2);
+        }
+        .led-indicator {
+            position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+            width: 6px; height: 6px; background-color: #00ff66; border-radius: 50%; box-shadow: 0 0 8px #00ff66;
+        }
+
+        /* CANVAS-BASED LIVE PREVIEW CONTAINER */
+        .polaroid-paper-shell {
+            background-color: var(--polaroid-ivory); padding: 12px 12px 70px 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6); border-radius: 4px; position: relative;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .viewport-box-square {
+            width: 100%; aspect-ratio: 1 / 1; background-color: #020202; position: relative; overflow: hidden;
+            border: 1px solid #e3dac9; box-shadow: inset 0 6px 15px rgba(0,0,0,0.4);
+        }
+
+        #webcamLiveNode { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+
+        .beauty-glow-hardware-matrix {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0); mix-blend-mode: screen; pointer-events: none; transition: background 0.3s ease; z-index: 2;
+        }
+
+        /* THE LIVE PREVIEW RECONSTRUCTED OVERLAY FRAME */
+        .live-frame-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3;
+        }
+
+        .polaroid-inscription-text {
+            position: absolute; bottom: 25px; left: 0; width: 100%; text-align: center;
+            font-family: 'Fredoka', sans-serif; font-size: 13px; font-weight: 700; color: #111;
+            padding: 0 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.5px;
+        }
+
+        .countdown-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(3, 2, 5, 0.9); display: none; justify-content: center; align-items: center; z-index: 10; backdrop-filter: blur(5px);
+        }
+        .countdown-number { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 90px; color: #d4af37; text-shadow: 0 0 25px rgba(214,175,55,0.7); }
+        .flash-strobe-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #fff; opacity: 0; pointer-events: none; z-index: 20; }
+
+        /* DECK DESIGN CONTROL */
+        .mobile-console-panel {
+            background: rgba(14, 9, 26, 0.98); border: 2px solid #3c2a63; border-radius: 22px; padding: 14px;
+            display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 1px 3px rgba(255,255,255,0.05);
+        }
+
+        .console-section-title {
+            font-family: 'Montserrat', sans-serif; color: #bcaedc; font-size: 10px; font-weight: 900; letter-spacing: 1px;
+            text-transform: uppercase; border-bottom: 1px solid rgba(214,175,55,0.2); padding-bottom: 5px;
+        }
+
+        .mobile-scroll-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+        .mobile-scroll-row::-webkit-scrollbar { display: none; }
+
+        .category-tab-container { display: flex; gap: 4px; }
+        .tab-node {
+            flex: 1; padding: 10px 2px; font-size: 10px; background: #0c071a; color: #8e82b5;
+            border: 1px solid #2b1d4c; font-weight: 900; text-align: center; border-radius: 9px; text-transform: uppercase;
+        }
+        .tab-node.active { 
+            background: linear-gradient(135deg, #d4af37, #aa8416); color: #000; border-color: #fff;
+            box-shadow: 0 4px 12px rgba(214,175,55,0.3);
+        }
+
+        .mobile-btn {
+            flex: 0 0 auto; background: #110924; border: 1px solid #2b1b4b; color: #ded4f2;
+            padding: 10px 16px; font-size: 11px; font-weight: 700; border-radius: 8px; font-family: 'Fredoka', sans-serif;
+        }
+        .mobile-btn.active {
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-cyan));
+            color: #fff; border-color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+        }
+
+        .bottom-action-layout { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; }
+        .side-utility-btn {
+            background: #06030d; border: 1px solid #2e1c52; color: #fff; padding: 12px;
+            font-size: 11px; font-weight: 900; border-radius: 12px; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+
+        .shutter-trigger-button {
+            width: 74px; height: 74px; background: linear-gradient(135deg, #ff0055, #6a00ff);
+            border: 4px solid #fff; border-radius: 50%; box-shadow: 0 8px 25px rgba(255,0,85,0.4), inset 0 3px 4px rgba(255,255,255,0.4);
+        }
+
+        /* OUTPORT FLOW PIPELINE */
+        .mobile-gallery-section { padding: 16px 12px; border-top: 2px dashed #2e1c52; background: #030205; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 10px; }
+        .gallery-polaroid-card { background-color: var(--polaroid-ivory); padding: 8px 8px 32px 8px; box-shadow: 0 10px 20px rgba(0,0,0,0.6); position: relative; }
+        .gallery-polaroid-card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+        .gallery-polaroid-card .time-tag { position: absolute; bottom: 8px; left: 0; width: 100%; text-align: center; font-family: 'Fredoka', sans-serif; font-size: 10px; color: #444; font-weight: 700; }
+
+        #renderCanvas { display: none; }
+    </style>
+</head>
+<body>
+
+    <audio id="shutterAudio" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-84.wav" preload="auto"></audio>
+
+    <header>
+        <h1 class="wedding-title">✨ ILHAM & TARISA GOD-TIER BOOTH ✨</h1>
+        <div class="wedding-tagline">Supreme Premium Quality Frame Generator</div>
+    </header>
+
+    <div class="mobile-camera-container">
+        <div class="polaroid-hardware-body">
+            <div class="hardware-top-lens-bar">
+                <div class="viewfinder-mini"></div>
+                <div class="flash-bulb-mini"><div class="led-indicator"></div></div>
+            </div>
+
+            <div class="polaroid-paper-shell" id="paperShell">
+                <div class="viewport-box-square">
+                    <video id="webcamLiveNode" autoplay playsinline muted></video>
+                    <div class="beauty-glow-hardware-matrix" id="hardwareGlowLayer"></div>
+                    <canvas class="live-frame-overlay" id="liveFrameCanvasPreview"></canvas>
+                    <div class="countdown-overlay" id="countdownOverlay"><div class="countdown-number" id="countdownDigit">3</div></div>
+                    <div class="flash-strobe-layer" id="flashStrobeLayer"></div>
+                </div>
+                <div class="polaroid-inscription-text" id="bottomTextInscription">Generating Luxury...</div>
+            </div>
+        </div>
+
+        <div class="mobile-console-panel">
+            <div>
+                <div class="console-section-title" style="margin-bottom:6px;">👑 PILIHAN BINGKAI PREMIUM TINGKAT DEWA</div>
+                <div class="category-tab-container" style="margin-bottom:8px;">
+                    <div class="tab-node active" id="tab-cute" onclick="changeFrameTab('cute')">🌸 Mega Cute</div>
+                    <div class="tab-node" id="tab-luxury" onclick="changeFrameTab('luxury')">🏆 Royal Luxury</div>
+                    <div class="tab-node" id="tab-y2k" onclick="changeFrameTab('y2k')">⚡ Cyber Y2K</div>
+                    <div class="tab-node" id="tab-gokil" onclick="changeFrameTab('gokil')">💥 Komedi VIP</div>
+                </div>
+                <div class="mobile-scroll-row" id="frameScroller"></div>
+            </div>
+
+            <div>
+                <div class="console-section-title" style="margin-bottom:6px;">🎞️ DEWA RETINA LUT FILTERS</div>
+                <div class="mobile-scroll-row" id="filterScroller">
+                    <button class="mobile-btn active" data-filter="filt-none">HD Pure Crystal</button>
+                    <button class="mobile-btn" data-filter="filt-magical">Soft Glow Angel</button>
+                    <button class="mobile-btn" data-filter="filt-vintage">1990 Leica Analog</button>
+                    <button class="mobile-btn" data-filter="filt-pastel">Mochi Pink Cotton</button>
+                </div>
+            </div>
+
+            <div class="bottom-action-layout">
+                <button class="side-utility-btn" onclick="flipLensDirection()">🔄 Putar</button>
+                <button class="shutter-trigger-button" id="shutterBtn" onclick="runMobileShutter()"></button>
+                <button class="side-utility-btn" id="beautyBtn" onclick="toggleMobileBeauty()" style="border: 1px dashed #d4af37; color: #d4af37; font-weight: bold;">✨ GLOW: OFF</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="mobile-gallery-section">
+        <div class="console-section-title">📸 GALERI STREAMING UTAMA TAMU UNDANGAN</div>
+        <div class="gallery-grid" id="galleryGridOutput"></div>
+    </div>
+
+    <canvas id="renderCanvas" width="1080" height="1080"></canvas>
+
+    <script>
+        const videoNode = document.getElementById('webcamLiveNode');
+        const canvasNode = document.getElementById('renderCanvas');
+        const ctx = canvasNode.getContext('2d');
+        
+        const previewCanvas = document.getElementById('liveFrameCanvasPreview');
+        const pCtx = previewCanvas.getContext('2d');
+
+        const hardwareGlowLayer = document.getElementById('hardwareGlowLayer');
+        const bottomTextInscription = document.getElementById('bottomTextInscription');
+        const countdownOverlay = document.getElementById('countdownOverlay');
+        const countdownDigit = document.getElementById('countdownDigit');
+        const flashStrobeLayer = document.getElementById('flashStrobeLayer');
+        const shutterBtn = document.getElementById('shutterBtn');
+        const galleryGridOutput = document.getElementById('galleryGridOutput');
+        const shutterAudio = document.getElementById('shutterAudio');
+
+        let facingMode = "user";
+        let localTrack = null;
+        let selectedFilter = "filt-none";
+        let activeCat = "cute";
+        let selectedFrameId = "cute-1";
+        let isBeautyOn = false;
+
+        // SELEKSI FRAME LEVEL DEWA: STIKER & ORNAMEN DI-RENDER LIVE SEBAGAI PIKSEL GRAFIS ASLI
+        const frameDB = {
+            "cute": [
+                { id: "cute-1", name: "🧸 Teddy Bear Honey", label: "Ilham & Tarisa Cute Level: Overload! 🍯🐾", type: "bear-doodle" },
+                { id: "cute-2", name: "🦖 Kingdom Chibi Dino", label: "Pasukan Kondangan Super Rawrr! 🦖💚", type: "dino-doodle" },
+                { id: "cute-3", name: "🌸 Soft Sakura Pastel", label: "Blooming in Love With Ilham & Tarisa 🌸✨", type: "sakura-doodle" },
+                { id: "cute-4", name: "🍑 Peach Strawberry Juice", label: "Kondangan Vibes Gemoy Abis Bestie! 🍓🐰", type: "peach-doodle" }
+            ],
+            "luxury": [
+                { id: "luxury-1", name: "🔱 Imperial Metallic Gold", label: "The Royal Marriage of Ilham & Tarisa", type: "gold-leaf" },
+                { id: "luxury-2", name: "🏛️ Royal Emerald Diamond", label: "✨ The Majestic Sovereign Celebration ✨", type: "emerald-noble" },
+                { id: "luxury-3", name: "🍷 Luxury Maroon Velvet", label: "Undangan Kehormatan Keluarga Ilham & Tarisa", type: "maroon-velvet" }
+            ],
+            "y2k": [
+                { id: "y2k-1", name: "🏁 Y2K Cyber Future", label: "💥 BREAKING NEWS: BEST COUPLE IN THE UNIVERSE 🌐", type: "cyber-grid" },
+                { id: "y2k-2", name: "🫰 Premium Photocard Idol", label: "✨ BIAS UTAMA KITA: ILHAM & TARISA 💖 ✨", type: "kp-deco" },
+                { id: "y2k-3", name: "🎮 8-Bit Arcade Player", label: "🏆 STAGE COMPLETED: HAPPY WEDDING FOREVER!", type: "retro-arcade" }
+            ],
+            "gokil": [
+                { id: "gokil-1", name: "🍲 Misi Intai Siomay", label: "🚨 INTEL KONDANGAN: Target Stand Kambing Guling Terkunci!", type: "meme-target" },
+                { id: "gokil-2", name: "🚨 Anti Tanya 'Kapan Nyusul'", label: "⚠️ DILARANG KERAS Menanyakan Pertanyaan Mistis ⚠️", type: "meme-warn" },
+                { id: "gokil-3", name: "✔️ Tamu VIP Approved", label: "📢 VALID JALUR ORANG DALAM: Hubungan Sah No Debat!", type: "meme-check" }
+            ]
+        };
+
+        async function initMobileCamera() {
+            if (localTrack) { localTrack.getTracks().forEach(t => t.stop()); }
+            try {
+                localTrack = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: facingMode, width: { ideal: 1080 }, height: { ideal: 1080 }, aspectRatio: 1.0 }, audio: false
+                });
+                videoNode.srcObject = localTrack;
+                setTimeout(drawLiveFramePreview, 300);
+            } catch (e) { alert("Kamera error."); }
+        }
+
+        function flipLensDirection() {
+            facingMode = (facingMode === "user") ? "environment" : "user";
+            videoNode.style.transform = (facingMode === "user") ? "scaleX(-1)" : "scaleX(1)";
+            initMobileCamera();
+        }
+
+        function toggleMobileBeauty() {
+            isBeautyOn = !isBeautyOn;
+            const btn = document.getElementById('beautyBtn');
+            if(isBeautyOn) {
+                btn.innerText = "✨ GLOW: ON"; btn.style.background = "linear-gradient(135deg, #d4af37, #ff0055)"; btn.style.color = "#fff";
+                hardwareGlowLayer.style.background = "rgba(255, 255, 255, 0.42)";
+                videoNode.style.filter = "brightness(1.38) contrast(1.03) saturate(1.15)";
+            } else {
+                btn.innerText = "✨ GLOW: OFF"; btn.style.background = "#06030d"; btn.style.color = "#fff";
+                hardwareGlowLayer.style.background = "rgba(255, 255, 255, 0)";
+                applyLutFiltersToVideo();
+            }
+        }
+
+        function applyLutFiltersToVideo() {
+            if (isBeautyOn) return;
+            let filterStr = "none";
+            if (selectedFilter === 'filt-magical') filterStr = 'brightness(116%) contrast(105%) saturate(112%) sepia(6%)';
+            else if (selectedFilter === 'filt-vintage') filterStr = 'contrast(118%) sepia(24%) brightness(95%)';
+            else if (selectedFilter === 'filt-pastel') filterStr = 'saturate(140%) brightness(112%) contrast(96%)';
+            videoNode.style.filter = filterStr;
+        }
+
+        // ENGINE LIVE CANVAS PREVIEW: MENGGAMBAR FRAME ELEGAN SECARA REAL-TIME DI LAYAR REKOR
+        function drawLiveFramePreview() {
+            const w = previewCanvas.width = previewCanvas.clientWidth * 2;
+            const h = previewCanvas.height = previewCanvas.clientHeight * 2;
+            pCtx.clearRect(0,0,w,h);
+
+            const frameObj = frameDB[activeCat].find(f => f.id === selectedFrameId);
+            if(!frameObj) return;
+
+            bottomTextInscription.innerText = frameObj.label;
+            const border = 24;
+
+            // CORE MASTER RENDERER PATTERN FOR DEWA FRAMES
+            pCtx.save();
+            generateFramePattern(pCtx, frameObj.type, w, h, border);
+            pCtx.restore();
+
+            // Masking Transparan Tengah untuk Video Live
+            pCtx.globalCompositeOperation = 'destination-out';
+            pCtx.fillRect(border, border, w - (border * 2), h - border - 50);
+            pCtx.globalCompositeOperation = 'source-over';
+
+            requestAnimationFrame(drawLiveFramePreview);
+        }
+
+        // REUSABLE PRO-GRAPHICS ENGINE PATTERN CODES
+        function generateFramePattern(targetCtx, type, w, h, border) {
+            let g = targetCtx.createLinearGradient(0,0,w,h);
+            
+            if(type.includes('doodle') || type.includes('peach')) {
+                // Background Imut Mulus
+                if(type === 'bear-doodle') { g.addColorStop(0, '#ffe4b5'); g.addColorStop(1, '#ffebcd'); }
+                else if(type === 'dino-doodle') { g.addColorStop(0, '#b2fefa'); g.addColorStop(1, '#0ed2f7'); }
+                else if(type === 'sakura-doodle') { g.addColorStop(0, '#ffc0cb'); g.addColorStop(1, '#ffe4e1'); }
+                else { g.addColorStop(0, '#ffb3a7'); g.addColorStop(1, '#ffeedd'); }
+                targetCtx.fillStyle = g; targetCtx.fillRect(0,0,w,h);
+
+               // Suntikkan Taburan Ornamen Polkadot & Sparkles Imut Tingkat Tinggi
+                targetCtx.fillStyle = "rgba(255,255,255,0.4)";
+                for(let i=0; i<40; i++) {
+                    let rx = (i * 37) % w; let ry = (i * 53) % h;
+                    if(rx < border || rx > w - border || ry < border || ry > h - 50) {
+                        targetCtx.beginPath(); targetCtx.arc(rx, ry, 4, 0, Math.PI*2); targetCtx.fill();
+                    }
+                }
+            } 
+            else if (type === 'gold-leaf') {
+                // Real-Metallic Gold Leaf Brushed Efek Emas Murni Kerajaan
+                g.addColorStop(0, '#b8860b'); g.addColorStop(0.25, '#e6ca65'); g.addColorStop(0.5, '#996515'); g.addColorStop(0.75, '#f3e7c4'); g.addColorStop(1, '#d4af37');
+                targetCtx.fillStyle = g; targetCtx.fillRect(0,0,w,h);
+                // Garis Dalam Luxury
+                targetCtx.strokeStyle = "rgba(255,255,255,0.5)"; targetCtx.lineWidth = 2;
+                targetCtx.strokeRect(border - 4, border - 4, w - (border*2) + 8, h - border - 50 + 8);
+            } 
+            else if (type === 'emerald-noble') {
+                g.addColorStop(0, '#004d40'); g.addColorStop(0.5, '#00796b'); g.addColorStop(1, '#002419');
+                targetCtx.fillStyle = g; targetCtx.fillRect(0,0,w,h);
+                targetCtx.strokeStyle = "#d4af37"; targetCtx.lineWidth = 3;
+                targetCtx.strokeRect(border - 5, border - 5, w - (border*2) + 10, h - border - 50 + 10);
+            }
+            else if (type === 'maroon-velvet') {
+                g.addColorStop(0, '#4a000b'); g.addColorStop(1, '#1f0003');
+                targetCtx.fillStyle = g; targetCtx.fillRect(0,0,w,h);
+            }
+            else if (type === 'cyber-grid') {
+                // Cyber Y2K High Tech Neon Grid Mesh
+                targetCtx.fillStyle = "#0c051c"; targetCtx.fillRect(0,0,w,h);
+                targetCtx.strokeStyle = "rgba(0, 240, 255, 0.4)"; targetCtx.lineWidth = 1.5;
+                for(let x=0; x<w; x+=16) { targetCtx.beginPath(); targetCtx.moveTo(x,0); targetCtx.lineTo(x,h); targetCtx.stroke(); }
+                for(let y=0; y<h; y+=16) { targetCtx.beginPath(); targetCtx.moveTo(0,y); targetCtx.lineTo(w,y); targetCtx.stroke(); }
+            }
+            else if (type === 'kp-deco') {
+                g.addColorStop(0, '#ded2f9'); g.addColorStop(1, '#fbcce3');
+                targetCtx.fillStyle = g; targetCtx.fillRect(0,0,w,h);
+            }
+            else if (type === 'retro-arcade') {
+                targetCtx.fillStyle = "#051c00"; targetCtx.fillRect(0,0,w,h);
+                targetCtx.strokeStyle = "#39ff14"; targetCtx.lineWidth = 2;
+                targetCtx.strokeRect(4, 4, w-8, h-8);
+            }
+            else if (type.includes('meme')) {
+                if(type === 'meme-target') { g.addColorStop(0, '#ff9933'); g.addColorStop(1, '#663300'); }
+                else if(type === 'meme-warn') { g.addColorStop(0, '#cc0000'); g.addColorStop(1, '#000000'); }
+                else { g.addColorStop(0, '#00a2ff'); g.addColorStop(1, '#002a4d'); }
+                targetCtx.fillStyle = g; targetCtx.fillRect(0,0,w,h);
+            }
+        }
+
+        function changeFrameTab(catName) {
+            activeCat = catName;
+            document.querySelectorAll('.tab-node').forEach(t => t.classList.remove('active'));
+            document.getElementById(`tab-${catName}`).classList.add('active');
+            selectedFrameId = frameDB[catName][0].id;
+            renderFrameButtons();
+        }
+
+        function renderFrameButtons() {
+            const scroller = document.getElementById('frameScroller'); scroller.innerHTML = '';
+            frameDB[activeCat].forEach(frame => {
+                const btn = document.createElement('button');
+                btn.className = `mobile-btn ${frame.id === selectedFrameId ? 'active' : ''}`;
+                btn.innerText = frame.name;
+                btn.onclick = () => {
+                    selectedFrameId = frame.id;
+                    document.querySelectorAll('#frameScroller .mobile-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                };
+                scroller.appendChild(btn);
+            });
+        }
+
+        function runMobileShutter() {
+            shutterBtn.disabled = true; let timer = 3; countdownDigit.innerText = timer;
+            countdownOverlay.style.display = "flex"; document.getElementById('paperShell').style.transform = "scale(0.94)";
+
+            const interval = setInterval(() => {
+                timer--;
+                if(timer > 0) { countdownDigit.innerText = timer; } 
+                else {
+                    clearInterval(interval); countdownOverlay.style.display = "none";
+                    try { shutterAudio.play(); } catch(e){}
+                    flashStrobeLayer.style.opacity = "1"; setTimeout(() => { flashStrobeLayer.style.opacity = "0"; }, 140);
+                    bakeHighResCanvas();
+                }
+            }, 1000);
+        }
+
+        // HIGH-RESOLUTION RENDER COMPILER (1080px ORIGINAL RAW EXPORT)
+        function bakeHighResCanvas() {
+            ctx.clearRect(0, 0, canvasNode.width, canvasNode.height);
+            if(facingMode === "user") { ctx.translate(canvasNode.width, 0); ctx.scale(-1, 1); }
+
+            if (isBeautyOn) { ctx.filter = "brightness(1.38) contrast(1.03) saturate(1.10)"; } 
+            else {
+                let filterStr = "none";
+                if (selectedFilter === 'filt-magical') filterStr = 'brightness(116%) contrast(105%) saturate(112%) sepia(6%)';
+                else if (selectedFilter === 'filt-vintage') filterStr = 'contrast(118%) sepia(24%) brightness(95%)';
+                else if (selectedFilter === 'filt-pastel') filterStr = 'saturate(140%) brightness(112%) contrast(96%)';
+                ctx.filter = filterStr;
+            }
+
+            ctx.drawImage(videoNode, 0, 0, canvasNode.width, canvasNode.height);
+            ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = "none";
+
+            if (isBeautyOn) {
+                ctx.globalCompositeOperation = "screen"; ctx.fillStyle = "rgba(255, 255, 255, 0.26)";
+                ctx.fillRect(0, 0, canvasNode.width, canvasNode.height); ctx.globalCompositeOperation = "source-over";
+            }
+
+            const frameObj = frameDB[activeCat].find(f => f.id === selectedFrameId);
+            const borderSize = 65; const bottomMargin = 180;
+
+            // Generate Master Paper Masking Cutout
+            const tempCanvas = document.createElement('canvas'); tempCanvas.width = canvasNode.width; tempCanvas.height = canvasNode.height;
+            const tCtx = tempCanvas.getContext('2d');
+
+            tCtx.fillStyle = "#faf8f5"; tCtx.fillRect(0, 0, canvasNode.width, canvasNode.height);
+            tCtx.globalCompositeOperation = 'destination-out';
+            tCtx.fillRect(borderSize, borderSize, canvasNode.width - (borderSize * 2), canvasNode.height - borderSize - bottomMargin);
+            tCtx.globalCompositeOperation = 'source-over';
+            ctx.drawImage(tempCanvas, 0, 0);
+
+            // Suntik Pola Komposisi Frame Tingkat Dewa
+            ctx.globalCompositeOperation = "destination-over";
+            generateFramePattern(ctx, frameObj.type, canvasNode.width, canvasNode.height, borderSize);
+            ctx.globalCompositeOperation = "source-over";
+
+            // Teks Inskripsi
+            ctx.fillStyle = "#111111"; ctx.font = "bold 35px 'Fredoka', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillText(frameObj.label, canvasNode.width / 2, canvasNode.height - (bottomMargin / 2) - 10);
+
+            // Subtitle Signature
+            ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.font = "bold 15px 'Montserrat', sans-serif";
+            ctx.fillText("✨ THE ROYAL EXCLUSIVE PHOTOBOOTH • ILHAM & TARISA ✨", canvasNode.width / 2, canvasNode.height - 35);
+
+            const payload = canvasNode.toDataURL('image/jpeg', 0.94);
+            sendImageToServer(payload);
+        }
+
+        async function sendImageToServer(base64Data) {
+            try {
+                const fd = new FormData(); fd.append('image', base64Data);
+                const res = await fetch('upload.php', { method: 'POST', body: fd });
+                const json = await res.json();
+                if(json.status === 'success') { alert("📸 Polaroid God-Tier Berhasil Masuk Galeri!"); loadMobileGallery(); }
+            } catch(e) { alert("Masalah jaringan upload."); } 
+            finally { shutterBtn.disabled = false; document.getElementById('paperShell').style.transform = "scale(1)"; }
+        }
+
+        function loadMobileGallery() {
+            fetch('get_photos.php').then(res => res.json()).then(data => {
+                const photos = data.photos; galleryGridOutput.innerHTML = ''; if(!photos || photos.length === 0) return;
+                photos.forEach(photo => {
+                    const card = document.createElement('div'); card.className = 'gallery-polaroid-card';
+                    const time = photo.uploaded_at ? photo.uploaded_at.split(' ')[1].substring(0,5) : '00:00';
+                    card.innerHTML = `<img src="${photo.url}"><div class="time-tag">👑 DEWA JAM ${time} WIB</div>`;
+                    galleryGridOutput.appendChild(card);
+                });
+            });
+        }
+
+        document.getElementById('filterScroller').addEventListener('click', (e) => {
+            if(!e.target.classList.contains('mobile-btn') || isBeautyOn) return;
+            document.querySelectorAll('#filterScroller .mobile-btn').forEach(b => b.classList.remove('active'));
+            e.target.classList.add('active'); selectedFilter = e.target.dataset.filter; applyLutFiltersToVideo();
+        });
+
+        window.addEventListener('DOMContentLoaded', () => { initMobileCamera(); changeFrameTab('cute'); loadMobileGallery(); });
+    </script>
+</body>
+</html>
